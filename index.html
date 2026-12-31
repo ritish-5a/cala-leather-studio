@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CALA: Handcrafted Leather Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Layer 1: Sunlit Mediterranean boutique backdrop -->
+    <div class="boutique" id="boutique" aria-hidden="true"></div>
+    <div class="ambiance-tint" id="ambianceTint" aria-hidden="true"></div>
+
+    <!-- Layer 2: Ghosted SOL typography -->
+    <div class="ghost" id="ghost" aria-hidden="true">
+      <span>S</span><span>O</span><span>L</span>
+    </div>
+
+    <!-- Layer 3: 3D product arc stage -->
+    <main class="stage" id="stage" aria-label="Handbag showcase carousel">
+      <div class="arc" id="arc"></div>
+    </main>
+
+    <!-- Soft warm plinth shadow under hero bag -->
+    <div class="plinth-shadow" aria-hidden="true"></div>
+
+    <!-- Center hero display & sunlight veil reveal -->
+    <div class="subject" id="subject" aria-live="polite">
+      <div class="layer" id="mCur"></div>
+      <div class="layer" id="mNext"></div>
+      <div class="grid" id="mGrid" aria-hidden="true"></div>
+      <div class="scan" id="mScan" aria-hidden="true"></div>
+    </div>
+
+    <!-- Floating craftsmanship & dimensions pill -->
+    <div class="craft-pill glass" id="craftPill" role="status" aria-hidden="true">
+      <span class="craft-dot" aria-hidden="true"></span>
+      <span class="craft-text" id="craftText"></span>
+    </div>
+
+    <!-- Top-left atelier monogram -->
+    <a class="brand-mark" href="#top" aria-label="CALA Atelier & Carry">
+      <span class="brand-icon" id="brandIcon" aria-hidden="true"></span>
+      <span class="brand-text">
+        <span class="brand-name">CALA</span>
+        <span class="brand-sub">ATELIER &amp; CARRY</span>
+      </span>
+    </a>
+
+    <!-- Top-center warm frosted-glass e-commerce bar -->
+    <header class="hud glass" id="hud" aria-label="Selected handbag configurator">
+      <div class="hud-thumb" aria-hidden="true">
+        <div class="hud-thumb-img" id="hudThumb"></div>
+      </div>
+
+      <div class="hud-info">
+        <div class="ln hud-title-ln">
+          <span class="ln-item hud-title" id="hudTitle"></span>
+        </div>
+        <div class="ln hud-price-ln">
+          <span class="ln-item hud-price" id="hudPrice"></span>
+        </div>
+      </div>
+
+      <div class="hud-divider" aria-hidden="true"></div>
+
+      <div class="hud-sizes" role="group" aria-label="Select size">
+        <span class="hud-label">Size</span>
+        <div class="size-chips" id="sizeChips"></div>
+      </div>
+
+      <div class="hud-divider" aria-hidden="true"></div>
+
+      <div class="hud-shades" role="group" aria-label="Select leather shade">
+        <div class="ln hud-shade-ln">
+          <span class="ln-item hud-label" id="hudShadeLabel"></span>
+        </div>
+        <div class="shade-dots" id="shadeDots"></div>
+      </div>
+
+      <button class="hud-cta" id="addToBagBtn" type="button">
+        <span id="addToBagLabel">Add to Bag</span>
+      </button>
+    </header>
+
+    <!-- Navigation arrows -->
+    <button
+      class="nav-arrow nav-prev glass"
+      id="navPrev"
+      type="button"
+      aria-label="Previous handbag"
+    ></button>
+    <button
+      class="nav-arrow nav-next glass"
+      id="navNext"
+      type="button"
+      aria-label="Next handbag"
+    ></button>
+
+    <!-- Mirrored right-side utility rail -->
+    <aside class="rail glass" id="rail" aria-label="Studio utilities">
+      <button
+        class="rail-btn"
+        id="bagToggle"
+        type="button"
+        aria-label="Open shopping bag"
+        aria-expanded="false"
+        aria-controls="bagDrawer"
+        title="Shopping Bag"
+      >
+        <span class="rail-icon" id="bagIcon"></span>
+        <span class="badge badge-gold" id="bagCount" hidden>0</span>
+      </button>
+      <button
+        class="rail-btn"
+        id="wishBtn"
+        type="button"
+        aria-label="Toggle wishlist"
+        aria-pressed="false"
+        title="Wishlist"
+      >
+        <span class="rail-icon" id="wishIcon"></span>
+        <span class="badge badge-terra" id="wishCount" hidden>0</span>
+      </button>
+      <button
+        class="rail-btn"
+        id="craftBtn"
+        type="button"
+        aria-label="Toggle craftsmanship details"
+        aria-pressed="false"
+        title="Craftsmanship & Dimensions"
+      >
+        <span class="rail-icon" id="craftIcon"></span>
+      </button>
+      <button
+        class="rail-btn"
+        id="sunBtn"
+        type="button"
+        aria-label="Switch boutique lighting"
+        aria-pressed="false"
+        title="Sunlight Ambiance"
+      >
+        <span class="rail-icon" id="sunIcon"></span>
+      </button>
+    </aside>
+
+    <!-- Floating glass mini-bag drawer -->
+    <section
+      class="bag-drawer glass"
+      id="bagDrawer"
+      aria-label="Shopping bag"
+      aria-hidden="true"
+    >
+      <div class="bag-drawer-head">
+        <div>
+          <h2>Shopping Bag</h2>
+          <p class="bag-sub" id="bagSub">0 pieces selected</p>
+        </div>
+        <button
+          class="bag-close"
+          id="bagClose"
+          type="button"
+          aria-label="Close shopping bag"
+        ></button>
+      </div>
+      <div class="bag-items" id="bagItems"></div>
+      <div class="bag-drawer-foot">
+        <div class="bag-total-row">
+          <span>Subtotal</span>
+          <strong id="bagSubtotal">$0</strong>
+        </div>
+        <button class="bag-checkout" id="bagCheckout" type="button">
+          Proceed to Atelier Checkout
+        </button>
+      </div>
+    </section>
+
+    <!-- Ambiance label toast -->
+    <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Bottom-center category pill dock -->
+    <nav class="tabs glass" id="tabs" aria-label="Collection categories">
+      <div class="tab-pill" id="tabPill" aria-hidden="true"></div>
+    </nav>
+
+    <!-- Custom 58px warm glass cursor -->
+    <div class="cur" id="cursor" aria-hidden="true">
+      <div class="cur-ring">
+        <span class="cur-dot"></span>
+        <span class="cur-lbl cur-view">VIEW</span>
+        <span class="cur-lbl cur-swipe">SWIPE</span>
+      </div>
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
